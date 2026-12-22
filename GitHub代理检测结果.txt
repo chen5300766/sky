@@ -1,127 +1,192 @@
-﻿============================================================
-          GitHub 加速代理 连通性实测报告
+﻿﻿============================================================
+          GitHub 加速代理 连通性实测报告（最新版）
 ============================================================
-检测时间      : 2026-11-18 09:23:54
-检测机器      : WIN-0I0J7NAE7JB  本机 Windows
+检测时间      : 2026-12-23 00:18（北京时间）
+检测机器      : DESKTOP-L1HN0LD（Windows，本机网络）
 检测目标      : https://raw.githubusercontent.com/git/git/master/README.md
-判定标准      : HTTP 200 且返回内容命中 git 官方 README 特征（不只看状态码）
-超时阈值      : 6 秒
-候选数量      : 44 个（含直连对照组）
+判定标准      : HTTP 200 且返回内容命中 git 官方 README 特征词（Git）、
+                内容为真实文件（非 HTML 导航/跳转页、非过短占位）；
+                不只看状态码，据此剔除假可用项。
+超时阈值      : 8 秒/轮，主测 2 轮；对 429/403/525/SSL/波动项另做慢速间隔复核 3 次。
+候选数量      : 56 个前缀（2026-11-18 旧报告全部 43 个代理 + 工具箱内置 12 个域名
+                + 若干常见公共代理，按 host 去重）；直连单独对照。
+替代关系      : 本版替代 2026-11-18 旧版（旧版 5 个可用：gh.catmak.name、
+                ghproxy.imciel.com、gh.nxnow.top、ghfast.top、ghproxy.monkeyray.net）。
 
 ------------------------------------------------------------
-  一、当前真实可用代理（实测 5 个）
+  一、当前稳定可用代理（主测 2/2 成功、内容校验通过，共 12 个）
+      按最佳耗时升序；耗时为本次实测，公共代理波动大，仅供时点参考。
 ------------------------------------------------------------
-  1. https://gh.catmak.name/
-     状态 HTTP 200 / 内容 3808 字符 / 响应 903 ms
-     原始文件用法: https://gh.catmak.name/https://raw.githubusercontent.com/用户/仓库/分支/文件
-     仓库地址用法: https://gh.catmak.name/https://github.com/用户/仓库.git
-     git clone     : git clone https://gh.catmak.name/https://github.com/用户/仓库.git
+  1.  https://wget.la/                         最佳 322 ms / 平均 643 ms / 2/2
+  2.  https://ghproxy.imciel.com/               最佳 695 ms / 平均 1242 ms / 2/2
+  3.  https://gh-proxy.org/                     最佳 723 ms / 平均 1238 ms / 2/2
+  4.  https://gh.catmak.name/                   最佳 824 ms / 平均 1988 ms / 2/2
+  5.  https://gh-proxy.com/                     最佳 831 ms / 平均 1906 ms / 2/2
+  6.  https://github.ednovas.xyz/               最佳 842 ms / 平均 1277 ms / 2/2
+  7.  https://ghproxy.monkeyray.net/            最佳 879 ms / 平均 929 ms  / 2/2
+  8.  https://gitproxy.127731.xyz/              最佳 956 ms / 平均 1682 ms / 2/2
+  9.  https://gh.dpik.top/                      最佳 1094 ms / 平均 3016 ms / 2/2
+  10. https://github-proxy.lixxing.top/         最佳 1391 ms / 平均 2208 ms / 2/2
+  11. https://gh.chjina.com/                    最佳 1782 ms / 平均 2400 ms / 2/2
+  12. https://tvv.tw/                           最佳 2856 ms / 平均 3280 ms / 2/2
 
-  2. https://ghproxy.imciel.com/
-     状态 HTTP 200 / 内容 3808 字符 / 响应 1040 ms
-     原始文件用法: https://ghproxy.imciel.com/https://raw.githubusercontent.com/用户/仓库/分支/文件
-     仓库地址用法: https://ghproxy.imciel.com/https://github.com/用户/仓库.git
-     git clone     : git clone https://ghproxy.imciel.com/https://github.com/用户/仓库.git
+  每个代理的三种典型用法（把 <前缀> 换成上面任一域名，末尾保留 /）：
+    原始文件 : <前缀>https://raw.githubusercontent.com/用户/仓库/分支/文件
+    仓库页面 : <前缀>https://github.com/用户/仓库
+    git clone: git clone <前缀>https://github.com/用户/仓库.git
 
-  3. https://gh.nxnow.top/
-     状态 HTTP 200 / 内容 3808 字符 / 响应 1057 ms
-     原始文件用法: https://gh.nxnow.top/https://raw.githubusercontent.com/用户/仓库/分支/文件
-     仓库地址用法: https://gh.nxnow.top/https://github.com/用户/仓库.git
-     git clone     : git clone https://gh.nxnow.top/https://github.com/用户/仓库.git
-
-  4. https://ghfast.top/
-     状态 HTTP 200 / 内容 3808 字符 / 响应 1499 ms
-     原始文件用法: https://ghfast.top/https://raw.githubusercontent.com/用户/仓库/分支/文件
-     仓库地址用法: https://ghfast.top/https://github.com/用户/仓库.git
-     git clone     : git clone https://ghfast.top/https://github.com/用户/仓库.git
-
-  5. https://ghproxy.monkeyray.net/
-     状态 HTTP 200 / 内容 3808 字符 / 响应 1711 ms
-     原始文件用法: https://ghproxy.monkeyray.net/https://raw.githubusercontent.com/用户/仓库/分支/文件
-     仓库地址用法: https://ghproxy.monkeyray.net/https://github.com/用户/仓库.git
-     git clone     : git clone https://ghproxy.monkeyray.net/https://github.com/用户/仓库.git
-
-  说明：以上为本次实测结果，公共代理存活率波动较大，正式使用前请重跑本脚本。
+  说明：
+  - 以上 12 个在主测两轮中均返回 200 且内容为真实 README（约 3808 字符）。
+  - 公共代理存活率与耗时波动大，正式使用前建议重跑复测；程序内会按序自动切换。
 
 ------------------------------------------------------------
-  一(补充)、直连可用性（对照组）
+  二、波动 / 限流但域名在线（不列入稳定推荐，建议间隔后复测）
 ------------------------------------------------------------
-  本次直连失败（不通）。直连为间歇性可用，专项抽测 8 次成功 3 次，成功率约 37%。
+  1.  https://gh.nxnow.top/
+      主测 1/2（成功轮最佳 3006 ms，另一轮超时）；随后慢速间隔复测 3 次均 10s 超时，
+      当前波动明显、基本不可用。旧版（2026-11-18）曾为可用（约 1057 ms）。
+  2.  https://ghfile.geekertao.top/
+      主测两轮均 HTTP 429；慢速间隔复测 3 次仍全 429（522~1524 ms 有响应）。
+      属服务端限流/策略拒绝（域名在线、非 DNS 或断网），不代表永久失效；
+      该域名为工具箱内置线路（2026-12-21 实测曾稳定，SHA 校验通过），程序会自动跳过切换。
+  3.  https://ghp.keleyaa.com/
+      主测两轮均 HTTP 429；慢速复测 3 次仍全 429（876~1899 ms），同上，属限流。
+      同为工具箱内置线路，程序自动切换，建议稍后复测。
+  4.  https://gh.ddlc.top/
+      主测 1 次超时 + 1 次 429；慢速复测 1 次超时 + 2 次 429，不稳定且限流。
+
+  注：429 多为代理对同一目标/本机 IP 的短时高频请求触发限流，或服务端临时策略；
+      慢速间隔后仍 429 说明该时点对本机持续限流，应与“域名永久失效”区分。
 
 ------------------------------------------------------------
-  二、完整检测明细
+  三、直连对照组（raw.githubusercontent.com，不走代理）
 ------------------------------------------------------------
-  代理前缀                                  结果                状态码     内容长度      耗时ms
-  ----------------------------------    ----------        ------  --------  ------
-  https://gh.catmak.name/               可用                200     3808      903
-  https://ghproxy.imciel.com/           可用                200     3808      1040
-  https://gh.nxnow.top/                 可用                200     3808      1057
-  https://ghfast.top/                   可用                200     3808      1499
-  https://ghproxy.monkeyray.net/        可用                200     3808      1711
-  https://gh-proxy.llyke.com/           不通                        0         1
-  https://gh.jasonzeng.dev/             不通                        0         24
-  https://ghp.ci/                       不通                        0         27
-  https://gh.6yit.com/                  不通                        0         38
-  https://raw.gitmirror.com/            不通                        0         54
-  https://hub.gitmirror.com/            不通                        0         55
-  https://gh.acg.uy/                    不通                        0         55
-  https://gh.zzsoft.top/                不通                        0         72
-  https://gh.morecolorful.top/          不通                        0         73
-  https://cf.ghproxy.cc/                不通                        0         74
-  https://ghfile.geekpws.dev/           不通                        0         84
-  https://gh-proxy.xyz/                 不通                        0         85
-  https://gh.xmly.dev/                  不通                        0         88
-  https://gh.miaostay.com/              不通                        0         91
-  https://ghproxy.15f.xyz/              不通                        0         119
-  https://gh.2077.top/                  不通                        0         121
-  https://gh.920621.xyz/                不通                        0         143
-  https://gh.xxooo.cf/                  不通                        0         161
-  https://github.akams.cn/              404(路径不支持)        404     0         350
-  https://ghproxy.cc/                   不通                        0         362
-  https://gh.api.99988866.xyz/          不通                        0         411
-  https://ghproxy.cfd/                  不可用(返回网页/跳转)      200     49681     833
-  https://ghproxy.1888866.xyz/          SSL错误             525     0         1027
-  https://ghproxy.hnblog.cn/            404(路径不支持)        404     0         1157
-  https://gh-proxy.net/                 不可用(返回网页/跳转)      200     532       1787
-  https://ghps.cc/                      不通                        0         1820
-  https://gh.con.sh/                    不可用(内容过短)         200     48        1943
-  https://ghp.app/                      不可用(返回网页/跳转)      200     114       2093
-  https://gh-proxy.org/                 连接被拒                      0         4113
-  https://gh-proxy.com/                 连接被拒                      0         4144
-  https://gh.zaunist.com/               不通                        0         5795
-  https://gh-proxy.ygxz.in/             不通                        0         6003
-  https://ghproxy.link/                 不通                        0         6009
-  https://ghproxy.net/                  不通                        0         6010
-  直连 raw.githubusercontent.com          不通                        0         6015
-  https://gh-proxy.aivenx.workers.dev/  不通                        0         6022
-  https://mirror.ghproxy.com/           不通                        0         6023
-  https://github.moeyy.xyz/             不通                        0         6030
-  https://gh.llkk.cc/                   不通                        0         6037
+  本次主测 2 轮均失败（约 0 ms 即被本机网络层拒绝/阻断），当前直连不可用。
+  旧版（2026-11-18）直连专项 8 次成 3 次（约 37%），说明直连随网络环境间歇性波动，
+  不能作为可靠通道；国内网络建议优先使用上方代理或 jsDelivr。
 
 ------------------------------------------------------------
-  三、关键结论与风险提示
+  四、完整检测明细（主测 56 个候选，按最佳耗时排序）
+      列：代理前缀 / 主测末轮结果 / 状态码 / 末轮内容长度 / 最佳耗时 / 成功轮次
 ------------------------------------------------------------
-  1) 本机直连 raw.githubusercontent.com 属间歇性可用（专项抽测 8 次成功 3 次，失败时 6 秒超时），
-     不能作为可靠通道，应以实测可用的加速代理为主要拉取方式。
-  2) gh-proxy.org / gh-proxy.com 在本机为「连接被拒」；其中 gh-proxy.org 的 DNS 被解析为
-     127.0.0.1，属本机解析异常，因此「云端规则前缀统一用 https://gh-proxy.org/」在本机无法工作，
-     需先修正 DNS 解析或改用本文中实测可用的前缀。
-  3) hosts 中已写入的 GitHub 直连 IP（140.82.112.3 / 185.199.108.133 等）实测无效。
-  4) github.akams.cn 域名可达但对 raw 路径返回 404，只能用于 github.com/... 形式，不可作 raw 前缀。
-  5) hub.gitmirror.com、raw.gitmirror.com 域名已解析不到，属失效域名。
-  6) ghproxy.cfd 返回的是盗版体育直播站页面，与 GitHub 加速无关，且来源不可信，禁止使用。
-  7) ghproxy.link 返回的是导航页（Vue 单页），不是可用的文件代理。
-     gh-proxy.net 返回的是 HTML 跳转页（window.location.replace 到第三方地址），同样不是真实文件代理，
-     且存在引流风险，禁止使用。
-  8) 判定原则：仅 HTTP 200 不足以证明可用，必须校验 Content-Type 非 HTML 且返回内容为真实文件；
-     本次实测已据此剔除 ghproxy.cfd、ghproxy.link、gh-proxy.net、gh.con.sh 等假可用项。
-  9) 备用方案：jsDelivr CDN（https://cdn.jsdelivr.net/gh/用户/仓库@版本/路径），本次实测可取到真实文件，
-     但仅支持仓库内文件，不支持 release 与 clone。
+  代理前缀                                   结果              状态码  内容长度   最佳ms  成功
+  ---------------------------------------  ----------------  ------  --------  ------  ----
+  https://wget.la/                           可用               200     3808     322   2/2
+  https://ghproxy.imciel.com/                可用               200     3808     695   2/2
+  https://gh-proxy.org/                      可用               200     3808     723   2/2
+  https://gh.catmak.name/                    可用               200     3808     824   2/2
+  https://gh-proxy.com/                      可用               200     3808     831   2/2
+  https://github.ednovas.xyz/                可用               200     3808     842   2/2
+  https://ghproxy.monkeyray.net/              可用               200     3808     879   2/2
+  https://gitproxy.127731.xyz/                可用               200     3808     956   2/2
+  https://gh.dpik.top/                       可用               200     3808    1094   2/2
+  https://github-proxy.lixxing.top/          可用               200     3808    1391   2/2
+  https://gh.chjina.com/                     可用               200     3808    1782   2/2
+  https://tvv.tw/                            可用               200     3808    2856   2/2
+  https://gh.nxnow.top/                      超时               0          0    3006   1/2
+  https://gh.xmly.dev/                       不通               0          0       7   0/2
+  https://ghproxy.hnblog.cn/                 不通               0          0       8   0/2
+  https://cf.ghproxy.cc/                     不通               0          0       8   0/2
+  https://gh-proxy.xyz/                      不通               0          0       9   0/2
+  https://ghproxy.us.kg/                     不通               0          0      10   0/2
+  https://gh.920621.xyz/                      不通               0          0      10   0/2
+  https://gh.miaostay.com/                   不通               0          0      10   0/2
+  https://gh.xxooo.cf/                       不通               0          0      10   0/2
+  https://gh.morecolorful.top/               不通               0          0      10   0/2
+  https://ghfile.geekpws.dev/                不通               0          0      11   0/2
+  https://raw.gitmirror.com/                 不通               0          0      11   0/2
+  https://gh.6yit.com/                       不通               0          0      11   0/2
+  https://gh.acg.uy/                         不通               0          0      12   0/2
+  https://ghp.ci/                            不通               0          0      12   0/2
+  https://gh.jasonzeng.dev/                  不通               0          0      12   0/2
+  https://gh.feizai.cc/                      不通               0          0      12   0/2
+  https://github.moeyy.xyz/                  超时               0          0      12   0/2
+  https://hub.gitmirror.com/                 不通               0          0      13   0/2
+  https://gh.zzsoft.top/                     不通               0          0      14   0/2
+  https://ghproxy.cc/                        不通               0          0      16   0/2
+  https://ghfast.top/                        不通               0          0      20   0/2
+  https://gh.2077.top/                       不通               0          0      35   0/2
+  https://github.akams.cn/                   404(路径不支持)     404        0     103   0/2
+  https://ghps.cc/                           SSL错误            0          0     246   0/2
+  https://gh.api.99988866.xyz/               SSL错误            0          0     455   0/2
+  https://gh.zaunist.com/                    SSL错误            0          0     512   0/2
+  https://ghp.keleyaa.com/                   HTTP 429           429        0     639   0/2
+  https://gh.ddlc.top/                       HTTP 429           429        0     658   0/2
+  https://ghp.app/                           不可用(返回网页)     200      114     721   0/2
+  https://ghproxy.homeboyc.cn/              HTTP 403           403        0     793   0/2
+  https://ghproxy.1888866.xyz/              HTTP 525           525        0     804   0/2
+  https://ghproxy.link/                      不可用(返回网页)     200     1909     892   0/2
+  https://gh-proxy.net/                     HTTP 302/HTML       302        0     935   0/2
+  https://ghproxy.cfd/                       不可用(返回网页)     200    77655    1374   0/2
+  https://ghfile.geekertao.top/              HTTP 429           429        0    1784   0/2
+  https://gh.llkk.cc/                        超时               0          0    8003   0/2
+  https://ghproxy.15f.xyz/                   超时               0          0    8004   0/2
+  https://gh-proxy.ygxz.in/                  超时               0          0    8004   0/2
+  https://gh-proxy.aivenx.workers.dev/      超时               0          0    8006   0/2
+  https://gh.con.sh/                         超时               0          0    8007   0/2
+  https://mirror.ghproxy.com/                超时               0          0    8008   0/2
+  https://ghproxy.net/                       超时               0          0    8011   0/2
+  https://gh-proxy.llyke.com/                超时               0          0    8013   0/2
+  直连 raw.githubusercontent.com            不通               0          0       0   0/2
+
+  慢速间隔复核补充（争议项，各 3 次、每次间隔约 4 秒）：
+    ghfile.geekertao.top  429 / 429 / 429（限流，域名在线）
+    ghp.keleyaa.com       429 / 429 / 429（限流，域名在线）
+    gh.ddlc.top           超时 / 429 / 429（不稳定 + 限流）
+    ghproxy.homeboyc.cn   403 / 403 / 403（拒绝该 raw 路径）
+    ghproxy.1888866.xyz   525 / 525 / 525（代理到源站 SSL 握手失败，服务端故障）
+    gh.nxnow.top          超时 / 超时 / 超时（当前严重波动）
+    gh-proxy.net          HTML 200(532B 导航页) ×3，确认假可用
+    ghps.cc               SSL 错误 ×3
+    gh.api.99988866.xyz   SSL 错误 ×3
+    gh.zaunist.com        SSL 错误 ×3
 
 ------------------------------------------------------------
-  四、复测方法
+  五、关键结论与风险提示
 ------------------------------------------------------------
-  运行桌面脚本：GitHub代理连通检测.ps1
-  PowerShell 中： .\GitHub代理连通检测.ps1 -NoPause
+  1) 本报告仅代表 2026-12-23 00:18 检测时点、本机网络环境；公共代理存活率与耗时
+     波动大，正式使用前请重跑复测，不要把单次结果当作长期承诺。
+  2) 仅 HTTP 200 不足以证明可用，必须校验返回内容为真实文件（命中特征词、非 HTML
+     导航/跳转页、长度合理）。本次据此剔除的典型假可用：
+       - ghproxy.cfd   ：返回约 77KB 网页（旧版即发现为盗版体育站页面，本次依旧）；
+       - ghproxy.link  ：返回约 1.9KB 导航/跳转页；
+       - gh-proxy.net  ：返回 532B 导航 HTML（慢速 3 次一致）；
+       - ghp.app       ：仅 114B 占位内容；
+       - gh.con.sh     ：主测超时（旧版曾因内容过短 48B 被判假可用）。
+  3) 状态码归因（避免误判为“域名永久失效”）：
+       - 429：服务端限流/策略，域名通常在线，慢速间隔后仍 429 表示该时点持续限流；
+       - 525：代理服务器到 GitHub 源站 SSL 握手失败，多为代理侧故障；
+       - SSL 错误：代理证书/握手异常；
+       - 403：代理拒绝代理该 raw 路径（域名可能仍支持其他形式）；
+       - 404：如 github.akams.cn 仅支持 github.com 形式、不支持 raw 路径。
+  4) 用法差异：部分代理只支持 raw 文件下载，不支持 github.com 仓库页或 git clone，
+     使用前按上方“三种典型用法”核对；clone 失败时可改用 raw 直链或换线路。
+  5) 与工具箱内置加速清单的关系：
+     工具箱 modules/proxy_list.py 的 BUILTIN_DOMAINS 按 2026-12-21 实测排序，共 12 个；
+     本次（2026-12-23）对照：9 个 2/2 稳定（gh.chjina.com、gh-proxy.org、
+     github-proxy.lixxing.top、gitproxy.127731.xyz、tvv.tw、gh.dpik.top、
+     github.ednovas.xyz、gh-proxy.com、wget.la），gh.nxnow.top 波动，
+     ghfile.geekertao.top、ghp.keleyaa.com 本次 429 限流。程序按序自动切换、
+     主链超时即切下一条、全挂回退本地缓存，故个别线路时点性限流不影响整体更新。
+     本报告为 sky 仓库公开检测结果，不直接改动工具箱内置清单；是否调整内置顺序
+     以工具箱程序后续实测为准。
+  6) 备用方案：jsDelivr CDN（https://cdn.jsdelivr.net/gh/用户/仓库@版本/路径）可取
+     仓库内文件，但不支持 release 资产下载与 git clone；release 大文件可多试几条代理。
+  7) 安全提示：公共代理会经过第三方服务器，勿经其传输账号密码、Token 或敏感私有仓库；
+     下载可执行文件后建议核对官方哈希/签名。
 
+------------------------------------------------------------
+  六、复测方法
+------------------------------------------------------------
+  1) 工具箱内：设置 → 加速链接 → 对内置域名逐条“测试连通”（程序按序自动切换）。
+  2) 命令行等价复测：对目标
+       https://<代理前缀>/https://raw.githubusercontent.com/git/git/master/README.md
+     发起 GET，判定 HTTP 200、响应体含 “Git” 特征词、Content-Type 非 text/html、
+     长度大于 1000 字符；建议每域名至少 2 轮、间隔数秒，对 429/超时项再慢速复核。
+  3) 旧版报告提到的桌面脚本 GitHub代理连通检测.ps1（-NoPause）本次在本机常见目录
+     未找到（可能位于旧机器或已删除），故本版未随仓库附带该脚本；如需可按上述口径重建。
+
+============================================================
+  检测工具：PowerShell 多轮实测（HTTP 状态码 + 内容特征 + 非 HTML 校验）
+  报告生成：2026-12-23 00:18  于 DESKTOP-L1HN0LD
 ============================================================
