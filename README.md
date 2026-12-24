@@ -253,7 +253,7 @@ https://tvdat.neocities.org/
 
 01    CTVLive live.txt（雷蒙影视直播）https://gh-proxy.org/https://raw.githubusercontent.com/n3rddd/CTVLive/refs/heads/main/live.txt
 
-02    游轮轮播  https://gh-proxy.org/https://raw.githubusercontent.com/mursor1985/LIVE/refs/heads/main/yylunbo.m3u
+02    YY轮播  https://gh-proxy.org/https://raw.githubusercontent.com/mursor1985/LIVE/refs/heads/main/yylunbo.m3u
 
 03    B 站直播  https://gh-proxy.org/https://raw.githubusercontent.com/mursor1985/LIVE/refs/heads/main/bililive.m3u
 
