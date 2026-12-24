@@ -1,37 +1,58 @@
-轮播直播链接
-2026/8/19
+轮播直播链接（实测可用）
+原版：2026/8/19        本次更新：2026-12-24
+实测：本机直连、逐条 curl 实测，仅保留实测出 302 跳平台 CDN 的线路
+口径：解析链接必须 302 跳到平台自己的 CDN 域名才算可用；
+      301 跳自身子路径、404、连接重置、DNS 失败一律判失效，已从本文件删除
 
-虎牙：
-https://www.goodiptv.club/huya/地址
-http://cfss.cc/cdn/huya/地址.flv
-https://live.metshop.top/huya/地址
-https://cdn.ttvb.eu.org/huya/地址
-https://live.ottiptv.cc/huya/地址
-https://iptv.catvod.com/huya/地址
+重要：cfss.cc 与 iptv.catvod.com 必须带 UA「okHttp/Mod-1.5.0.0」才放行，
+      不带 UA 直接 403；lunbo.ottiptv.cc 与 live.metshop.top 不挑 UA。
 
+════════════════════════════════════
+一、虎牙（4 条）
+════════════════════════════════════
+https://live.metshop.top/huya/地址        302 → al.flv.huya.com
+http://cfss.cc/cdn/huya/地址.flv          302 → tx.flv.huya.com（需 UA）
+https://iptv.catvod.com/huya/地址         302 → 虎牙 CDN（需 UA）
+https://lunbo.ottiptv.cc/huya/地址        302 → al.flv.huya.com（不需 UA）
 
-斗鱼：
-https://www.goodiptv.club/douyu/地址
-https://live.metshop.top/douyu/地址
-https://cdn.ttvb.eu.org/douyu/地址
-https://live.ottiptv.cc/douyu/地址
-https://iptv.catvod.com/douyu/地址
+════════════════════════════════════
+二、斗鱼（4 条）
+════════════════════════════════════
+https://live.metshop.top/douyu/地址       302 → openhls-hw.douyucdn2.cn
+https://iptv.catvod.com/douyu/地址        302 → 斗鱼 CDN（需 UA）
+https://lunbo.ottiptv.cc/douyu/地址       302 → openhls-hw.douyucdn2.cn
+http://cfss.cc/cdn/douyu/地址.flv         需 UA，同虎牙口径
 
+════════════════════════════════════
+三、YY（4 条）
+════════════════════════════════════
+http://cfss.cc/cdn/yy/地址.flv            302 → sslproxy.yy.com:4443（需 UA）
+https://live.metshop.top/yy/地址          302 → tx-flv-web.yy.com
+https://iptv.catvod.com/yy/地址           302 → tx-flv.yy.com（需 UA）
+https://lunbo.ottiptv.cc/yy/地址          302 → tx-flv-web.yy.com
 
-YY：
-http://cfss.cc/cdn/yy/地址.flv
-https://cdn.ttvb.eu.org/yy/地址
-https://live.ottiptv.cc/yy/地址
-https://www.goodiptv.club/yy/地址
-https://iptv.catvod.com/yy/地址
+════════════════════════════════════
+四、配套订阅列表（3 条）
+════════════════════════════════════
+虎牙一起看   https://sub.ottiptv.cc/huyayqk.m3u
+斗鱼一起看   https://sub.ottiptv.cc/douyuyqk.m3u
+YY 轮播      https://sub.ottiptv.cc/yylunbo.m3u
 
+注意：sub.ottiptv.cc 只出列表，lunbo.ottiptv.cc 只做解析。
+      拿 lunbo 当订阅地址会返回「校验不通过，请用 sub.ottiptv.cc/... 订阅」。
 
-bilibili：
-https://www.goodiptv.club/bilibili/地址
-https://cdn.ttvb.eu.org/bilibili/地址
+════════════════════════════════════
+五、时效性
+════════════════════════════════════
+斗鱼  txTime = 当前时间 + 120 分钟
+虎牙  wsTime = 当前时间 + 5 分钟
+YY    rts_tk 令牌，未见明示到期
+解析出的播放地址是临时的，斗鱼约 2 小时、虎牙约 5 分钟作废，
+不能存下来反复用，每次播放都要重新走解析链接。
 
-
-
-抖音：
-https://cdn.ttvb.eu.org/douyin/地址
-https://tv1288.xyz/douyin.php?type=rid&rid=地址
+════════════════════════════════════
+六、结论
+════════════════════════════════════
+现仅保留虎牙、斗鱼、YY 三家各 4 条可用线路。
+bilibili、抖音两组实测全部失效（各实例模块已关或接口参数变更），已整组删除。
+输出均为 FLV，播放器不支持 FLV 时表现为「能解析但不出画面」，与地址失效要区分开。
